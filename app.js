@@ -510,15 +510,6 @@ for (const [kind, type] of Object.entries(kinds)) {
   });
   filters.append(button);
 }
-for (const [label, value] of [
-  ["медийные личности", people.size],
-  ["зафиксированных связей", edges.length],
-  ["типа взаимоотношений", new Set(edges.map(edge => edge.kind)).size]
-]) {
-  const counter = element("div", "stat");
-  counter.append(element("dt", "", label), element("dd", "", value));
-  $("stats").append(counter);
-}
 
 function normalize(text) {
   return text.toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
